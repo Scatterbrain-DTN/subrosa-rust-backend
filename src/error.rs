@@ -1,4 +1,4 @@
-pub(crate) type Result<T> = std::result::Result<T, SubrosaErr>;
+pub(crate) type Result<T, E = SubrosaErr> = std::result::Result<T, E>;
 
 #[derive(thiserror::Error, Debug)]
 pub enum SubrosaErr {

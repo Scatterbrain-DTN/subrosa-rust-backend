@@ -114,10 +114,10 @@ pub trait SubrosaDao {
     fn get_posts_with_identity(&self, parent: &Uuid) -> Result<Vec<PostWithIdentity>>;
 
     #[query("UPDATE posts SET sent = '1' WHERE post_id IN rarray(:ids)")]
-    fn mark_sent_posts(&self, ids: Vec<Value>) -> Result<()>;
+    fn mark_sent_posts(&self, ids: Vec<rusqlite::types::Value>) -> Result<()>;
 
     #[query("UPDATE newsgroup SET sent = '1' WHERE uuid IN rarray(:ids)")]
-    fn mark_sent_groups(&self, ids: Vec<Value>) -> Result<()>;
+    fn mark_sent_groups(&self, ids: Vec<rusqlite::types::Value>) -> Result<()>;
 
     #[query("SELECT * FOM identity where uuid = :uuid")]
     fn get_identity(&self, uuid: &Uuid) -> Result<CachedIdentity>;
